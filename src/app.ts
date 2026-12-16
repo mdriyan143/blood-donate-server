@@ -11,6 +11,7 @@ import { userRouter } from "./modules/user/user.routes.js";
 import { donorRouter } from "./modules/user/donor.routes.js";
 import { requestRouter } from "./modules/donationRequest/request.routes.js";
 import { fundingRouter, stripeWebhook } from "./modules/funding/funding.routes.js";
+import { statsRouter } from "./modules/stats/stats.routes.js";
 import { errorHandler, notFoundHandler } from "./middlewares/errorHandler.js";
 
 export function createApp() {
@@ -44,6 +45,7 @@ export function createApp() {
   app.use("/api/donors", donorRouter);
   app.use("/api/requests", requestRouter);
   app.use("/api/funds", fundingRouter);
+  app.use("/api/stats", statsRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
