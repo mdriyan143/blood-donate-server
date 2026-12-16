@@ -14,8 +14,8 @@ let indexes: Promise<void> | undefined;
 
 export function ensureIndexes(): Promise<void> {
   indexes ??= (async () => {
+    // BetterAuth creates the unique email index on "user" itself.
     await Promise.all([
-      db.collection("user").createIndex({ email: 1 }, { unique: true }),
       db.collection("user").createIndex({ role: 1, status: 1, bloodGroup: 1, district: 1, upazila: 1 }),
       db.collection("donationRequests").createIndex({ requesterId: 1, createdAt: -1 }),
       db.collection("donationRequests").createIndex({ status: 1, donationDate: 1 }),
