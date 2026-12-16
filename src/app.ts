@@ -13,6 +13,7 @@ import { requestRouter } from "./modules/donationRequest/request.routes.js";
 import { fundingRouter, stripeWebhook } from "./modules/funding/funding.routes.js";
 import { statsRouter } from "./modules/stats/stats.routes.js";
 import { uploadRouter } from "./modules/upload/upload.routes.js";
+import { contactRouter } from "./modules/contact/contact.routes.js";
 import { errorHandler, notFoundHandler } from "./middlewares/errorHandler.js";
 
 export function createApp() {
@@ -48,6 +49,7 @@ export function createApp() {
   app.use("/api/funds", fundingRouter);
   app.use("/api/stats", statsRouter);
   app.use("/api/uploads", uploadRouter);
+  app.use("/api/contact", contactRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
