@@ -9,6 +9,7 @@ import { ensureIndexes } from "./lib/db.js";
 import { geoRouter } from "./modules/geo/geo.routes.js";
 import { userRouter } from "./modules/user/user.routes.js";
 import { donorRouter } from "./modules/user/donor.routes.js";
+import { requestRouter } from "./modules/donationRequest/request.routes.js";
 import { errorHandler, notFoundHandler } from "./middlewares/errorHandler.js";
 
 export function createApp() {
@@ -39,6 +40,7 @@ export function createApp() {
   app.use("/api/geo", geoRouter);
   app.use("/api/users", userRouter);
   app.use("/api/donors", donorRouter);
+  app.use("/api/requests", requestRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
