@@ -7,6 +7,7 @@ import { env } from "./config/env.js";
 import { auth } from "./lib/auth.js";
 import { ensureIndexes } from "./lib/db.js";
 import { geoRouter } from "./modules/geo/geo.routes.js";
+import { userRouter } from "./modules/user/user.routes.js";
 import { errorHandler, notFoundHandler } from "./middlewares/errorHandler.js";
 
 export function createApp() {
@@ -34,8 +35,8 @@ export function createApp() {
   app.get("/api/health", (_req, res) => {
     res.json({ status: "ok", time: new Date().toISOString() });
   });
-
   app.use("/api/geo", geoRouter);
+  app.use("/api/users", userRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
