@@ -43,7 +43,7 @@ const demoPeople: Person[] = [
 ];
 
 async function seedDemo(password: string) {
-  const people = [];
+  const people: Awaited<ReturnType<typeof ensureUser>>[] = [];
   for (const [i, person] of demoPeople.entries()) people.push(await ensureUser(person, password, i + 1));
 
   if (await db.collection("donationRequests").countDocuments()) return;

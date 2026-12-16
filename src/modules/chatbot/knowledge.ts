@@ -6,7 +6,7 @@ export interface Topic {
 
 export const topics: Topic[] = [
   {
-    keywords: ["eligib", "can i donate", "who can", "age", "weight", "qualify", "requirement"],
+    keywords: ["eligib", "who can", "age", "weight", "qualify", "requirement"],
     answer:
       "Most healthy adults can give blood. Common requirements are being 18 to 60 years old, weighing at least 50 kg, having normal haemoglobin and feeling well on the day. The blood bank screens you before every donation and has the final say.",
   },
@@ -65,5 +65,7 @@ export function answerFromGuide(question: string): string {
     }, 0);
     if (score > best.score) best = { score, answer: topic.answer };
   }
+  // A bare "can I donate?" matches no specific topic, so explain eligibility.
+  if (best.score === 0 && /can i (donate|give)/.test(text)) return topics[0]!.answer;
   return best.answer;
 }
