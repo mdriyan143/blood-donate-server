@@ -1,8 +1,11 @@
+import { toNodeHandler } from "better-auth/node";
 import compression from "compression";
 import cors from "cors";
 import express from "express";
 import helmet from "helmet";
 import { env } from "./config/env.js";
+import { auth } from "./lib/auth.js";
+import { ensureIndexes } from "./lib/db.js";
 import { geoRouter } from "./modules/geo/geo.routes.js";
 import { errorHandler, notFoundHandler } from "./middlewares/errorHandler.js";
 
@@ -14,6 +17,15 @@ export function createApp() {
   app.use(helmet());
   app.use(cors({ origin: env.clientOrigins, credentials: true }));
   app.use(compression());
+
+  // Serverless platforms skip server.ts, so indexes are ensured lazily too.
+  app.use(async (_req, _res, next) => {
+    await ensureIndexes();
+    next();
+  });
+
+  // BetterAuth reads the raw body, so it must be mounted before express.json().
+  app.all("/api/auth/{*path}", toNodeHandler(auth));
   app.use(express.json({ limit: "32kb" }));
 
   app.get("/", (_req, res) => {
