@@ -10,6 +10,7 @@ import { geoRouter } from "./modules/geo/geo.routes.js";
 import { userRouter } from "./modules/user/user.routes.js";
 import { donorRouter } from "./modules/user/donor.routes.js";
 import { requestRouter } from "./modules/donationRequest/request.routes.js";
+import { fundingRouter, stripeWebhook } from "./modules/funding/funding.routes.js";
 import { errorHandler, notFoundHandler } from "./middlewares/errorHandler.js";
 
 export function createApp() {
@@ -29,6 +30,7 @@ export function createApp() {
 
   // BetterAuth reads the raw body, so it must be mounted before express.json().
   app.all("/api/auth/{*path}", toNodeHandler(auth));
+  app.post("/api/funds/webhook", express.raw({ type: "application/json" }), stripeWebhook);
   app.use(express.json({ limit: "32kb" }));
 
   app.get("/", (_req, res) => {
@@ -41,6 +43,7 @@ export function createApp() {
   app.use("/api/users", userRouter);
   app.use("/api/donors", donorRouter);
   app.use("/api/requests", requestRouter);
+  app.use("/api/funds", fundingRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
