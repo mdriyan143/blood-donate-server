@@ -3,6 +3,7 @@ import cors from "cors";
 import express from "express";
 import helmet from "helmet";
 import { env } from "./config/env.js";
+import { geoRouter } from "./modules/geo/geo.routes.js";
 import { errorHandler, notFoundHandler } from "./middlewares/errorHandler.js";
 
 export function createApp() {
@@ -21,6 +22,8 @@ export function createApp() {
   app.get("/api/health", (_req, res) => {
     res.json({ status: "ok", time: new Date().toISOString() });
   });
+
+  app.use("/api/geo", geoRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
