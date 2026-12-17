@@ -8,6 +8,8 @@ services:
     healthCheckPath: /api/health
     envVars:
       - { key: NODE_ENV, value: production }
+      # Two proxies sit in front: the client rewrite and Render.
+      - { key: TRUST_PROXY, value: "2" }
       - { key: MONGODB_URI, sync: false }
       - { key: BETTER_AUTH_URL, sync: false }
       - { key: BETTER_AUTH_SECRET, generateValue: true }
