@@ -40,6 +40,9 @@ const demoPeople: Person[] = [
   { name: "Imran Kabir", email: "imran@raktosetu.test", bloodGroup: "B-", district: "Khulna", upazila: "Dumuria" },
   { name: "Sadia Islam", email: "sadia@raktosetu.test", bloodGroup: "A-", district: "Sylhet", upazila: "Beanibazar" },
   { name: "Rakib Uddin", email: "rakib@raktosetu.test", bloodGroup: "O+", district: "Dhaka", upazila: "Savar" },
+  { name: "Lamia Chowdhury", email: "lamia@raktosetu.test", bloodGroup: "B+", district: "Barishal", upazila: "Bakerganj" },
+  { name: "Arif Mahmud", email: "arif@raktosetu.test", bloodGroup: "AB-", district: "Rangpur", upazila: "Pirgachha" },
+  { name: "Shanta Das", email: "shanta@raktosetu.test", bloodGroup: "A+", district: "Mymensingh", upazila: "Trishal" },
 ];
 
 async function seedDemo(password: string) {
