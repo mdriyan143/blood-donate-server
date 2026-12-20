@@ -12,6 +12,7 @@ import donors from "./modules/donors/donor.routes.js";
 import requests from "./modules/requests/request.routes.js";
 import funds from "./modules/funds/fund.routes.js";
 import { stripeWebhook } from "./modules/funds/fund.controller.js";
+import stats from "./modules/stats/stats.routes.js";
 import uploads from "./modules/uploads/upload.routes.js";
 
 if (CLIENT_ORIGINS.length === 0) console.warn("WARNING: CLIENT_URL is empty, browsers will get CORS errors");
@@ -46,6 +47,7 @@ app.use("/api/users", users);
 app.use("/api/donors", donors);
 app.use("/api/requests", requests);
 app.use("/api/funds", funds);
+app.use("/api/stats", stats);
 app.use("/api/uploads", uploads);
 
 app.use((req, res) => res.status(404).json({ message: "Route not found" }));
