@@ -1,7 +1,7 @@
 {
   "name": "blood-donate-server",
   "version": "1.0.0",
-  "description": "REST API for Raktosetu, a blood donation platform for Bangladesh",
+  "description": "REST API for LifePulse, a blood donation platform for Bangladesh",
   "main": "index.js",
   "type": "module",
   "engines": {

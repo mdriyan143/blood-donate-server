@@ -1,6 +1,6 @@
-# Raktosetu Server
+# LifePulse Server
 
-REST API for Raktosetu, a blood donation platform for Bangladesh. Built with Express, MongoDB, BetterAuth and Stripe.
+REST API for LifePulse, a blood donation platform for Bangladesh. Built with Express, MongoDB, BetterAuth and Stripe.
 
 Client repo: [blood-donate-client](https://github.com/mdriyan143/blood-donate-client)
 

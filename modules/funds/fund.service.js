@@ -69,7 +69,7 @@ export async function createCheckout(user, amount) {
         price_data: {
           currency: "bdt",
           unit_amount: amount * 100,
-          product_data: { name: "Raktosetu community fund" },
+          product_data: { name: "LifePulse community fund" },
         },
       },
     ],

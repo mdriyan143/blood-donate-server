@@ -48,7 +48,7 @@ export const topics = [
 ];
 
 const fallbackAnswer =
-  "I can help with donor eligibility, preparation, the donation process, aftercare, blood group compatibility and using Raktosetu. Which of these would you like to know about?";
+  "I can help with donor eligibility, preparation, the donation process, aftercare, blood group compatibility and using LifePulse. Which of these would you like to know about?";
 
 // picks the topic whose keywords match the question best
 export function answerFromGuide(question) {

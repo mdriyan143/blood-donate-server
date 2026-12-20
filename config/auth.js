@@ -7,7 +7,7 @@ import { CLIENT_ORIGINS } from "../utils/urls.js";
 import { cleanProfile } from "../modules/users/user.validation.js";
 
 export const auth = betterAuth({
-  appName: "Raktosetu",
+  appName: "LifePulse",
   baseURL: process.env.BETTER_AUTH_URL,
   secret: process.env.BETTER_AUTH_SECRET,
   trustedOrigins: CLIENT_ORIGINS,

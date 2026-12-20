@@ -41,7 +41,7 @@ app.all("/api/auth/{*path}", toNodeHandler(auth));
 app.post("/api/funds/webhook", express.raw({ type: "application/json" }), stripeWebhook);
 app.use(express.json({ limit: "32kb" }));
 
-app.get("/", (req, res) => res.json({ name: "Raktosetu API", status: "ok" }));
+app.get("/", (req, res) => res.json({ name: "LifePulse API", status: "ok" }));
 app.get("/api/health", (req, res) => res.json({ status: "ok", time: new Date().toISOString() }));
 
 app.use("/api/geo", geo);

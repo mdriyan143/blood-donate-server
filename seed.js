@@ -22,17 +22,17 @@ async function ensureUser(person, password, index) {
 }
 
 const demoPeople = [
-  { name: "Nusrat Jahan", email: "volunteer@raktosetu.test", bloodGroup: "B+", district: "Dhaka", upazila: "Savar", role: "volunteer" },
-  { name: "Tanvir Ahmed", email: "donor@raktosetu.test", bloodGroup: "O+", district: "Dhaka", upazila: "Savar" },
-  { name: "Farzana Akter", email: "farzana@raktosetu.test", bloodGroup: "A+", district: "Chattogram", upazila: "Hathazari" },
-  { name: "Sakib Hasan", email: "sakib@raktosetu.test", bloodGroup: "O-", district: "Dhaka", upazila: "Keraniganj" },
-  { name: "Mitu Rahman", email: "mitu@raktosetu.test", bloodGroup: "AB+", district: "Rajshahi", upazila: "Paba" },
-  { name: "Imran Kabir", email: "imran@raktosetu.test", bloodGroup: "B-", district: "Khulna", upazila: "Dumuria" },
-  { name: "Sadia Islam", email: "sadia@raktosetu.test", bloodGroup: "A-", district: "Sylhet", upazila: "Beanibazar" },
-  { name: "Rakib Uddin", email: "rakib@raktosetu.test", bloodGroup: "O+", district: "Dhaka", upazila: "Savar" },
-  { name: "Lamia Chowdhury", email: "lamia@raktosetu.test", bloodGroup: "B+", district: "Barishal", upazila: "Bakerganj" },
-  { name: "Arif Mahmud", email: "arif@raktosetu.test", bloodGroup: "AB-", district: "Rangpur", upazila: "Pirgachha" },
-  { name: "Shanta Das", email: "shanta@raktosetu.test", bloodGroup: "A+", district: "Mymensingh", upazila: "Trishal" },
+  { name: "Nusrat Jahan", email: "volunteer@lifepulse.test", bloodGroup: "B+", district: "Dhaka", upazila: "Savar", role: "volunteer" },
+  { name: "Tanvir Ahmed", email: "donor@lifepulse.test", bloodGroup: "O+", district: "Dhaka", upazila: "Savar" },
+  { name: "Farzana Akter", email: "farzana@lifepulse.test", bloodGroup: "A+", district: "Chattogram", upazila: "Hathazari" },
+  { name: "Sakib Hasan", email: "sakib@lifepulse.test", bloodGroup: "O-", district: "Dhaka", upazila: "Keraniganj" },
+  { name: "Mitu Rahman", email: "mitu@lifepulse.test", bloodGroup: "AB+", district: "Rajshahi", upazila: "Paba" },
+  { name: "Imran Kabir", email: "imran@lifepulse.test", bloodGroup: "B-", district: "Khulna", upazila: "Dumuria" },
+  { name: "Sadia Islam", email: "sadia@lifepulse.test", bloodGroup: "A-", district: "Sylhet", upazila: "Beanibazar" },
+  { name: "Rakib Uddin", email: "rakib@lifepulse.test", bloodGroup: "O+", district: "Dhaka", upazila: "Savar" },
+  { name: "Lamia Chowdhury", email: "lamia@lifepulse.test", bloodGroup: "B+", district: "Barishal", upazila: "Bakerganj" },
+  { name: "Arif Mahmud", email: "arif@lifepulse.test", bloodGroup: "AB-", district: "Rangpur", upazila: "Pirgachha" },
+  { name: "Shanta Das", email: "shanta@lifepulse.test", bloodGroup: "A+", district: "Mymensingh", upazila: "Trishal" },
 ];
 
 async function seedDemo(password) {

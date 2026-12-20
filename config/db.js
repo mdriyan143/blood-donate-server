@@ -5,7 +5,7 @@ if (!process.env.MONGODB_URI) {
 }
 
 export const client = new MongoClient(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 8000 });
-export const db = client.db(process.env.DB_NAME || "raktosetu");
+export const db = client.db(process.env.DB_NAME || "LifePulse");
 
 // short helper: col("funds") gives the funds collection
 export const col = (name) => db.collection(name);
