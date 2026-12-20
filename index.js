@@ -15,6 +15,7 @@ import { stripeWebhook } from "./modules/funds/fund.controller.js";
 import stats from "./modules/stats/stats.routes.js";
 import uploads from "./modules/uploads/upload.routes.js";
 import contact from "./modules/contact/contact.routes.js";
+import chat from "./modules/chat/chat.routes.js";
 
 if (CLIENT_ORIGINS.length === 0) console.warn("WARNING: CLIENT_URL is empty, browsers will get CORS errors");
 
@@ -51,6 +52,7 @@ app.use("/api/funds", funds);
 app.use("/api/stats", stats);
 app.use("/api/uploads", uploads);
 app.use("/api/contact", contact);
+app.use("/api/chat", chat);
 
 app.use((req, res) => res.status(404).json({ message: "Route not found" }));
 
