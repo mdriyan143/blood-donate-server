@@ -2,6 +2,8 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
+import { toNodeHandler } from "better-auth/node";
+import { auth } from "./config/auth.js";
 import { connectDB } from "./config/db.js";
 import { CLIENT_ORIGINS } from "./utils/urls.js";
 import geo from "./modules/geo/geo.routes.js";
@@ -26,6 +28,7 @@ app.use(async (req, res, next) => {
 });
 
 // BetterAuth and the Stripe webhook need the raw body, so they come before express.json()
+app.all("/api/auth/{*path}", toNodeHandler(auth));
 app.use(express.json({ limit: "32kb" }));
 
 app.get("/", (req, res) => res.json({ name: "Raktosetu API", status: "ok" }));
