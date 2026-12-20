@@ -7,6 +7,7 @@ import { auth } from "./config/auth.js";
 import { connectDB } from "./config/db.js";
 import { CLIENT_ORIGINS } from "./utils/urls.js";
 import geo from "./modules/geo/geo.routes.js";
+import users from "./modules/users/user.routes.js";
 
 if (CLIENT_ORIGINS.length === 0) console.warn("WARNING: CLIENT_URL is empty, browsers will get CORS errors");
 
@@ -35,6 +36,7 @@ app.get("/", (req, res) => res.json({ name: "Raktosetu API", status: "ok" }));
 app.get("/api/health", (req, res) => res.json({ status: "ok", time: new Date().toISOString() }));
 
 app.use("/api/geo", geo);
+app.use("/api/users", users);
 
 app.use((req, res) => res.status(404).json({ message: "Route not found" }));
 
