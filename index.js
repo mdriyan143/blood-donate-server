@@ -10,6 +10,8 @@ import geo from "./modules/geo/geo.routes.js";
 import users from "./modules/users/user.routes.js";
 import donors from "./modules/donors/donor.routes.js";
 import requests from "./modules/requests/request.routes.js";
+import funds from "./modules/funds/fund.routes.js";
+import { stripeWebhook } from "./modules/funds/fund.controller.js";
 import uploads from "./modules/uploads/upload.routes.js";
 
 if (CLIENT_ORIGINS.length === 0) console.warn("WARNING: CLIENT_URL is empty, browsers will get CORS errors");
@@ -33,6 +35,7 @@ app.use(async (req, res, next) => {
 
 // BetterAuth and the Stripe webhook need the raw body, so they come before express.json()
 app.all("/api/auth/{*path}", toNodeHandler(auth));
+app.post("/api/funds/webhook", express.raw({ type: "application/json" }), stripeWebhook);
 app.use(express.json({ limit: "32kb" }));
 
 app.get("/", (req, res) => res.json({ name: "Raktosetu API", status: "ok" }));
@@ -42,6 +45,7 @@ app.use("/api/geo", geo);
 app.use("/api/users", users);
 app.use("/api/donors", donors);
 app.use("/api/requests", requests);
+app.use("/api/funds", funds);
 app.use("/api/uploads", uploads);
 
 app.use((req, res) => res.status(404).json({ message: "Route not found" }));
