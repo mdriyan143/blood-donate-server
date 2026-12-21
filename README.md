@@ -1,91 +1,190 @@
-# LifePulse Server
+# LifePulse — Backend API
 
-REST API for LifePulse, a blood donation platform for Bangladesh. Built with Express, MongoDB, BetterAuth and Stripe.
+LifePulse Server is the backend service for the LifePulse blood donation platform. It provides RESTful APIs for authentication, donor management, donation requests, funding, and other platform operations.
 
-Client repo: [blood-donate-client](https://github.com/mdriyan143/blood-donate-client)
+**Live API:** https://blood-donate-server-mdriyan143.vercel.app
 
-## Run locally
+**Frontend Repository:** https://github.com/mdriyan143/blood-donate-client
+
+## Features
+
+- **Authentication:** User registration, login, and session management with Better Auth.
+- **JWT Authorization:** Token verification for protected API routes.
+- **Role-Based Access Control:** Separate permissions for donors, volunteers, and administrators.
+- **User Management:** Profile updates, account blocking, and role management.
+- **Donor Management:** Search donors using blood group and location.
+- **Donation Requests:** Create, retrieve, update, delete, and manage donation requests.
+- **Donation Status:** Manage pending, in-progress, completed, and canceled requests.
+- **Funding Management:** Stripe Checkout integration for platform contributions.
+- **Payment Verification:** Confirm payments and process Stripe webhooks.
+- **Avatar Upload:** Image uploads through ImgBB.
+- **AI Chatbot:** AI-powered responses to general blood donation questions.
+- **Geographic Data:** District and upazila information for Bangladesh.
+- **Dashboard Statistics:** Donation and funding statistics.
+- **Security:** Request validation, security headers, and rate limiting.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Node.js | Runtime environment |
+| Express.js | REST API framework |
+| MongoDB | Database |
+| Better Auth | Authentication |
+| JWT / jose | Token verification |
+| Stripe | Payment processing |
+| ImgBB | Image hosting |
+| Google Gemini API | AI chatbot |
+| Helmet | HTTP security headers |
+| CORS | Cross-origin configuration |
+| Express Rate Limit | API rate limiting |
+| Multer | File handling |
+| dotenv | Environment configuration |
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- MongoDB database
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/mdriyan143/blood-donate-server.git
+cd blood-donate-server
+```
+
+Install dependencies:
 
 ```bash
 npm install
-cp .env.example .env     # then fill in the values
+```
+
+### Environment Variables
+
+Create a `.env` file in the project root:
+
+```env
+PORT=5000
+
+MONGODB_URI=your-mongodb-connection-string
+DB_NAME=LifePulse
+
+BETTER_AUTH_URL=http://localhost:3000
+BETTER_AUTH_SECRET=your-secret-key
+
+CLIENT_URL=http://localhost:3000
+TRUST_PROXY=1
+
+IMGBB_API_KEY=your-imgbb-api-key
+
+STRIPE_SECRET_KEY=your-stripe-secret-key
+STRIPE_WEBHOOK_SECRET=your-stripe-webhook-secret
+
+GEMINI_API_KEY=your-gemini-api-key
+GEMINI_MODEL=gemini-flash-latest
+
+ADMIN_NAME=Site Admin
+ADMIN_EMAIL=your-admin-email
+ADMIN_PASSWORD=your-admin-password
+```
+
+Use your own credentials and keep the `.env` file out of version control.
+
+### Run Development Server
+
+```bash
 npm run dev
 ```
 
-Other scripts:
+### Available Commands
 
-| Command | What it does |
+| Command | Description |
 |---|---|
-| `npm start` | Start the server |
-| `npm run seed` | Create the admin account (`ADMIN_EMAIL`, `ADMIN_PASSWORD`). Add `-- --demo` for sample data |
-| `npm run make-admin -- email` | Make an existing account an admin |
+| `npm run dev` | Start development server |
+| `npm start` | Start production server |
+| `npm run seed` | Create the initial admin account |
+| `npm run make-admin -- email` | Promote an existing account to admin |
 
-## Folders
+Add `-- --demo` to the seed command to generate sample data.
 
-The server uses a modular pattern. Each feature lives in its own folder under `modules/` and is split into routes, controller and service, plus a validation file where it checks user input:
+## API Overview
 
-```
-index.js              app setup and route mounting
-config/               database, auth, stripe
-middleware/           token check, roles, rate limit
-modules/
-  requests/           (same layers in every module)
-    request.routes.js       paths and middleware
-    request.controller.js   reads the request, sends the response
-    request.service.js      database logic
-    request.validation.js   input checks
-  users/  donors/  funds/  stats/  uploads/  contact/  chat/  geo/
-utils/                shared constants, helpers and checks
-data/                 districts and upazilas
-```
-
-## API
-
-| Route | Access | Purpose |
+| Endpoint | Access | Description |
 |---|---|---|
-| `GET /api/geo` | public | Districts and upazilas |
-| `GET /api/donors/search` | public | Find donors by blood group and place |
-| `GET /api/requests/pending` | public | Pending donation requests |
-| `GET /api/stats/public` | public | Home page numbers |
-| `POST /api/contact` | public | Send a message |
-| `POST /api/chat` | public | Blood donation chatbot |
-| `POST /api/uploads/avatar` | public | Upload an avatar to ImgBB |
-| `/api/auth/*` | public | Sign up, sign in, sign out (BetterAuth) |
-| `GET/PATCH /api/users/me` | user | Own profile |
-| `/api/requests` | user | Create, edit, delete, donate, change status |
-| `GET /api/funds`, `POST /api/funds/checkout`, `POST /api/funds/confirm` | user | Funding with Stripe |
-| `POST /api/funds/webhook` | Stripe | Records paid sessions |
-| `/api/users`, `/api/contact` (read) | admin | Manage users and read messages |
-| `/api/stats/overview`, `/api/stats/timeline` | admin, volunteer | Dashboard numbers |
+| `GET /api/geo` | Public | Retrieve geographic data |
+| `GET /api/donors/search` | Public | Search blood donors |
+| `GET /api/requests/pending` | Public | Retrieve pending requests |
+| `GET /api/stats/public` | Public | Public platform statistics |
+| `POST /api/contact` | Public | Submit contact messages |
+| `POST /api/chat` | Public | AI chatbot |
+| `POST /api/uploads/avatar` | Public | Upload user avatars |
+| `/api/auth/*` | Public | Authentication operations |
+| `GET/PATCH /api/users/me` | User | Manage own profile |
+| `/api/requests` | User | Manage donation requests |
+| `/api/funds` | User | Funding operations |
+| `/api/users` | Admin | Manage users and roles |
+| `/api/stats/overview` | Admin / Volunteer | Dashboard statistics |
 
-## Environment
+## Project Structure
 
-See `.env.example`. `CLIENT_URL` can hold several addresses separated by commas, and the first one is used for Stripe redirects.
+The backend follows a modular architecture, separating routes, controllers, services, and validation logic.
 
-## Funding with Stripe
+```text
+config/       Database, authentication and payment setup
+data/         District and upazila information
+middleware/   Authentication, authorization and security
+modules/
+  requests/   Donation request management
+  users/      User management
+  donors/     Donor operations
+  funds/      Payment and funding
+  stats/      Dashboard statistics
+  uploads/    Avatar uploads
+  contact/    Contact messages
+  chat/       AI chatbot
+  geo/        Geographic data
+utils/        Shared utilities and helpers
 
-1. Put your test keys in `STRIPE_SECRET_KEY`.
-2. Add a webhook to `/api/funds/webhook` for `checkout.session.completed` and set `STRIPE_WEBHOOK_SECRET`.
-3. Test with card `4242 4242 4242 4242`.
+index.js      Application entry point
+```
 
-The funding page also calls `/api/funds/confirm` after the redirect, so a payment is saved even if the webhook is not set up.
+## Stripe Payment Setup
 
-## npm packages
+1. Add your Stripe test secret key to `STRIPE_SECRET_KEY`.
+2. Configure a Stripe webhook pointing to `/api/funds/webhook`.
+3. Subscribe to the `checkout.session.completed` event.
+4. Add the webhook signing secret to `STRIPE_WEBHOOK_SECRET`.
 
-| Package | Used for |
-|---|---|
-| `express` | Web server and routing |
-| `mongodb` | MongoDB driver |
-| `better-auth` | Accounts, sessions and the JWT plugin |
-| `jose` | Verifies the JWT on private routes |
-| `stripe` | Stripe Checkout for funding |
-| `cors` | Allows the client site to call the API |
-| `helmet` | Secure HTTP headers |
-| `express-rate-limit` | Limits requests per IP |
-| `multer` | Reads avatar uploads |
-| `dotenv` | Loads environment variables |
-| `nodemon` | Restarts the server while developing |
+For testing, use Stripe's test card:
 
-## Deploy
+```text
+4242 4242 4242 4242
+```
 
-The repo includes `vercel.json`, so it can be deployed to Vercel. It also runs on any Node host with `npm start`.
+## Deployment
+
+The backend is configured for deployment on Vercel.
+
+Required production configuration:
+
+- MongoDB connection string
+- Better Auth secret and URL
+- Frontend URL in `CLIENT_URL`
+- Stripe credentials
+- ImgBB API key
+- Gemini API key
+
+The server can also run on any compatible Node.js hosting provider using `npm start`.
+
+## Related Repository
+
+[LifePulse Client](https://github.com/mdriyan143/blood-donate-client)
+
+---
+
+LifePulse — A reliable backend for connecting blood donors with those in need.
